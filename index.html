@@ -1,116 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roldan IT portfolio</title>
+<meta name="claude:search" content="A dark, moody one-page portfolio website for a web app developer. A large serif headline sits over a glowing honeycomb drawing, followed by alternating feature sections, a grid of services, skills, project showcases with app screenshots and a contact band. Also known as a personal brand site, resume site or developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121314;--bg2:#1a1c1e;--ink:#eeeae4;--mute:#a7a39c;--acc:#d08a5c;--line:#2e3134}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,7vw,84px)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:26px}
+.band{padding-block:clamp(48px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:9;background:rgba(18,19,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:6px max(5vw,16px)}
+.logo{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:600;text-decoration:none;margin-right:auto;padding:6px 0}
+.logo span{color:var(--acc)}
+nav a.l{text-decoration:none;font-size:14px;font-weight:600;color:var(--mute);padding:12px 0}
+nav a.l:hover{color:var(--ink)}
+
+.hero{position:relative;min-height:min(88vh,760px);display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:900px}
+.hero p{color:var(--mute);font-size:18px;max-width:36em;margin:22px auto 0}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 28px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 28px;border:1px solid var(--acc);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:background .2s}
+.btn:hover{background:var(--acc);color:#121314}
+.play{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:14px;min-height:48px}
+.play i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#121314;font-style:normal;font-size:13px}
+.pulse{animation:p 3s ease-in-out infinite}
+@keyframes p{50%{opacity:.35}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:center}
+.split+.split{margin-top:clamp(56px,8vw,110px)}
+.split.r .art{order:2}
+.split p{color:var(--mute);max-width:32em}
+.more{display:inline-block;margin-top:14px;color:var(--acc);font-weight:600;text-decoration:none;padding:10px 0}
+.art{aspect-ratio:4/3;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;padding:6%}
+.art svg{width:100%;height:100%}
+
+.dark{background:var(--bg2)}
+.head{text-align:center;max-width:640px;margin:0 auto clamp(36px,5vw,64px)}
+.head p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.grid div{padding:34px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .2s}
+.grid div:hover{background:var(--bg)}
+.grid b{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;line-height:1.1;margin-bottom:10px}
+.grid b::before{content:"";display:block;width:22px;height:25px;margin-bottom:18px;background:var(--acc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.grid p{color:var(--mute);margin:0;font-size:15px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:36px}
+.skills h3{font-size:22px;color:var(--acc);margin-bottom:12px}
+.skills ul{list-style:none;margin:0;padding:0}
+.skills li{padding:8px 0;border-bottom:1px solid var(--line)}
+
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,5vw,80px);border-top:1px solid var(--acc);padding-top:36px}
+.job .when{color:var(--acc);font-weight:600}
+.job p{color:var(--mute);margin:8px 0}
+.job+.job{margin-top:clamp(56px,8vw,100px)}
+.dur{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.shots .big{grid-column:1/-1}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px;transition:transform .3s}
+figure:hover img{transform:translateY(-4px)}
+figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+@media(max-width:600px){.shots{grid-template-columns:minmax(0,1fr)}}
+.dur span{border:1px solid var(--line);padding:8px 16px;font-size:14px}
+
+.cta{text-align:center;background:var(--acc);color:#141414}
+.cta p{max-width:34em;margin:18px auto 30px}
+.cta .btn{border-color:#141414;color:#141414}
+.cta .btn:hover{background:#141414;color:var(--acc)}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;text-align:center}
+
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.split.r .art{order:0}.job{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
-<body class="body">
-    <section id="home" class="">
-        <nav class="navbar navbar-expand-lg">
-            <div class="container-fluid">
-                <a class="navbar-brand p-2 border border-2 rounded-2 text-light" href="#home" id="logo">RB</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item">
-                            <a class="nav-link text-light" aria-current="page" href="#about">About</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-light" href="#contact">Contacts</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </section><br>
-    <section class="sec-body">
-        <div class="container d-flex">
-            <div class="container opening  mt-4">
-                <h1>Hi, I'm Roldan. <br> A Web-based Developer.</h1>
-                <h1>Currently Living in Philippines.</h1>
-                <h4>Coding Dreams One Line of Code at a Time.</h4>
-            </div>
-        </div><br>
-        <div class="container text-center mt-2">
-            <p class="border border-1 rounded-2 text-white" style="background-color: rgba(95, 95, 95, 0.5); font-size: 18px;">
-                My name is Roldan D. Borres Jr., and I'm 24 years old. 
-                <br>I'm currently employed with a local healthcare facility as a web developer. 
-            </p>
-        </div>
-        <div class="container text-center mt-2 ">
-            <a href="#about"><button class="btn text-light border-1 mb-2" id="learn">Learn More ▼</button></a>
-        </div>
-    </section><br><br><br><br><br><br><br><br>
-    <section class="about" id="about">
-        <h1 class="text-center">ABOUT ME</h1>
-        <div class="container">
-            <div class="container text-center responsive">
-                <img src="assets/images/prog-pic.png" alt="img" >
-            </div>
-            <div class="center-justify">
-                <p>
-                &emsp; &emsp; Hello! I'm Roldan D. Borres Jr. a Full Stack Web Developer, new to the industry but eager to make my mark. I take great satisfaction in my ability on being efficient and have a knack for managing my time effectively to ensure that projects are completed on schedule.
-                <br><br>&emsp; &emsp; Despite being new to the field, I have a solid foundation in both front-end and back-end technologies, and I've got experience in a variety of programming languages (HTML, CSS, JavaScript, PHP, SQL, etc...). I'm always eager to learn and adapt to new technologies and trends in the industry.
-                <br><br>&emsp; &emsp; I believe that adaptability is key in this ever-evolving field, and I'm not afraid to step out of my comfort zone to tackle unfamiliar problems or learn new skills. I'm flexible in my approach to work, and I'm always ready to adjust my strategies based on project requirements.
-                <br><br>&emsp; &emsp; I'm excited to bring my skills and passion to where I can contribute to creating impactful web solutions. Let's connect!
-                </p>
-            </div>
-        </div>
-        <div style="background-color: rgba(213, 247, 230, 1);" class="d-flex justify-content-around center-justify rounded">
-            <img src="assets/images/html.png" alt="img">
-            <img src="assets/images/css.png" alt="img" >
-            <img src="assets/images/boostrap.png" alt="img">
-            <img src="assets/images/php.png" alt="img">
-            <img src="assets/images/sql.png" alt="img">
-        </div>
-        <!-- <div class="contianer text-center mt-4 d-flex justify-content-center resume">
-            <button class="btn border text-light" id="showModal">Resume</button>
-            <a href="assets/file/BORRES, ROLDAN RESUME.pdf" class="nav-link ms-3" download="BORRES, ROLDAN RESUME.pdf"><button class="btn border text-light" > Download CV</button></a>
-        </div> -->
-        <!-- Modal for displaying full-size image -->
-        <!-- <div class="modal" id="myModal">
-            <div class="modal-content">
-                <img id="expandedImage" src="" alt="Expanded Image">
-            </div>
-        </div> -->
-    </section><br><br><br>
-    <hr>
-    <section class="footer d-flex flex-column" id="contact">
-        <div class="container text-center">
-            <h1>Interested?</h1>
-            <h4>Let's talk!</h4>
-        </div>
-        <div class="container d-flex justify-content-end">
-            <a href="#home"><button class="btn btn-sm border"><img src="assets/images/up.png" alt="img" width="50%"></button></a>
-        </div>
-        <div class="d-flex flex-column">
-            <footer class="container text-center text-dark d-flex justify-content-around footer">
-                <div class="contact-info d-flex align-items-center">
-                    <img src="assets/images/gmail.png" alt="img" width="15%">
-                    <a href="mailto:roldanborresjr@gmail.com" class="nav-link ms-1">roldanborresjr@gmail.com</a>
-                </div>
-                <div class="social-icons">
-                    <a href="https://github.com/roldanborres5"><img src="assets/images/git.png" alt="img" ></a>
-                    <a href="https://www.linkedin.com/in/roldan-borres-55943b271/"><img src="assets/images/link.png" alt="img" ></a>
-                    <img src="assets/images/fb.png" alt="img" >
-                </div>
-                <div class="copyright">
-                    <p>&copy; 2024 Roldan Borres</p>
-                </div>
-                <div class="back-to-top">
-                    <a href="#"><i class="fas fa-arrow-up"></i></a>
-                </div>
-            </footer>
-        </div>
-    </section>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">R<span>.</span></a>
+  <a class="l" href="#work">What I do</a><a class="l" href="#projects">Projects</a><a class="l" href="#skills">Skills</a><a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band" id="top">
+  <svg id="hive" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1200 760"></svg>
+  <div class="in">
+    <h1>Web App Developer<br>&amp; Problem Solver.</h1>
+    <p>I'm Roldan. I build business web apps with Laravel, Livewire and Tailwind: inventory, sales, point of sale and scheduling systems that people run their day on.</p>
+    <div class="btns">
+      <a class="btn" href="#contact">Work with me</a>
+      <a class="play" href="#projects"><i>&#9654;</i>See my projects</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="split">
+    <div class="art"><svg viewBox="0 0 400 300" aria-label="Browser window showing a Laravel route and a responsive layout">
+      <rect x="10" y="20" width="380" height="260" rx="8" fill="#121314" stroke="#2e3134"/>
+      <rect x="10" y="20" width="380" height="30" rx="8" fill="#232527"/>
+      <circle cx="30" cy="35" r="5" fill="#d08a5c"/><circle cx="47" cy="35" r="5" fill="#6b6862"/><circle cx="64" cy="35" r="5" fill="#6b6862"/>
+      <g font-family="monospace" font-size="13">
+        <text x="30" y="82" fill="#d08a5c">Route</text><text x="72" y="82" fill="#eeeae4">::get('/records',</text>
+        <text x="44" y="102" fill="#a7a39c">[RecordController::class,</text>
+        <text x="44" y="122" fill="#a7a39c">'index']);</text>
+        <text x="30" y="152" fill="#d08a5c">$records</text><text x="100" y="152" fill="#eeeae4">= Record::latest()</text>
+        <text x="44" y="172" fill="#a7a39c">-&gt;paginate(20);</text>
+      </g>
+      <rect x="30" y="200" width="100" height="60" fill="#2e3134"/><rect x="145" y="200" width="100" height="60" fill="#2e3134"/><rect x="260" y="200" width="110" height="60" fill="#d08a5c" opacity=".8"/>
+    </svg></div>
+    <div>
+      <h2>Building web systems is my primary focus.</h2>
+      <p>I design, build and maintain web applications in PHP and Laravel, with MySQL underneath and Tailwind or Bootstrap on top. Fast, responsive, and built for the people who use them every day.</p>
+      <a class="more" href="#skills">My toolkit &rarr;</a>
+    </div>
+  </div>
+  <div class="split r">
+    <div class="art"><svg viewBox="0 0 400 300" aria-label="Server connected to an app screen and a database">
+      <rect x="40" y="40" width="320" height="50" rx="5" fill="#232527" stroke="#2e3134"/>
+      <g fill="#121314"><rect x="60" y="58" width="22" height="16"/><rect x="92" y="58" width="22" height="16"/><rect x="124" y="58" width="22" height="16"/><rect x="156" y="58" width="22" height="16"/><rect x="188" y="58" width="22" height="16"/></g>
+      <g fill="#d08a5c"><circle class="pulse" cx="310" cy="66" r="5"/><circle cx="330" cy="66" r="5" opacity=".5"/></g>
+      <path d="M71 90 C71 160 110 170 110 200" stroke="#d08a5c" stroke-width="3" fill="none"/>
+      <path d="M167 90 C167 150 290 160 290 190" stroke="#a7a39c" stroke-width="3" fill="none"/>
+      <rect x="60" y="200" width="100" height="70" rx="4" fill="#232527" stroke="#2e3134"/>
+      <g stroke="#6b6862" stroke-width="3"><path d="M75 220h70M75 236h70M75 252h70"/></g>
+      <ellipse cx="290" cy="270" rx="50" ry="12" fill="#3a3c3f"/>
+      <rect x="240" y="200" width="100" height="70" fill="#2e3134"/>
+      <ellipse cx="290" cy="200" rx="50" ry="12" fill="#3a3c3f"/>
+      <g fill="#d08a5c"><rect x="266" y="222" width="48" height="8"/><rect x="266" y="236" width="36" height="8"/><rect x="266" y="250" width="42" height="8"/></g>
+    </svg></div>
+    <div>
+      <h2>Whole-business systems, not just pages.</h2>
+      <p>Stock that never goes negative, totals that match on every report, calendars, POS shifts and approvals: I build the data and rules underneath, then train the people who use it and support them after launch.</p>
+      <a class="more" href="#projects">My projects &rarr;</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div class="head"><h2>Every part of the app, end to end.</h2><p>From the database schema to the button your staff clicks.</p></div>
+  <div class="grid" id="svc"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="head"><h2>Key skills</h2></div>
+  <div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band dark" id="projects"><div class="wrap">
+  <div class="head"><h2>Selected projects</h2><p>Real systems in daily use. Screens show demo data.</p></div>
+
+  <div class="job">
+    <div><h3>ReachPoint</h3><p class="when">Inventory, sales &amp; receivables</p>
+      <p>A full back office for a distribution business: purchasing, receiving, stock transfers and counts, sales orders, payments and collections, with profit reports, PDF printing and Excel exports.</p>
+      <div class="dur"><span>Laravel</span><span>Livewire</span><span>MySQL</span><span>Tailwind</span><span>Chart.js</span></div>
+    </div>
+    <div class="shots">
+      <figure class="big"><img src="shots/rp-chart.png" alt="ReachPoint revenue, cost and profit trend chart with date range filters and export buttons" loading="lazy"><figcaption>Revenue, COGS and profit trend with one-click exports</figcaption></figure>
+      <figure class="big"><img src="shots/rp-reports.png" alt="ReachPoint report dashboard with report, date and customer filters" loading="lazy"><figcaption>Report dashboard: view, print or export</figcaption></figure>
+      <figure><img src="shots/rp-orders.png" alt="ReachPoint order request list with search, status filters and Excel export" loading="lazy"><figcaption>Order requests with status filters</figcaption></figure>
+      <figure><img src="shots/rp-po.png" alt="ReachPoint purchase order list with date filters and export" loading="lazy"><figcaption>Purchase orders with multi-level discounts</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="job">
+    <div><h3>AutoShield</h3><p class="when">Car detailing shop system</p>
+      <p>A public website with a spinnable 3D car in six paint colours, plus the shop's whole operations app: bookings and job orders, a bay calendar, vehicle inspections, point of sale with shifts, purchasing and accounting.</p>
+      <div class="dur"><span>Laravel</span><span>Tailwind</span><span>3D web</span><span>POS</span><span>Scheduling</span></div>
+    </div>
+    <div class="shots">
+      <figure class="big"><img src="shots/as-hero.webp" alt="AutoShield website hero with a 3D red SUV and colour swatches" loading="lazy"><figcaption>Website hero: drag to spin, pick a paint colour</figcaption></figure>
+      <figure><img src="shots/as-dash.png" alt="AutoShield admin dashboard with alerts and daily figures" loading="lazy"><figcaption>Dashboard with what needs attention today</figcaption></figure>
+      <figure><img src="shots/as-calendar.png" alt="AutoShield bay calendar showing jobs per day and bay" loading="lazy"><figcaption>Bay calendar for multi-day jobs</figcaption></figure>
+      <figure class="big"><img src="shots/as-pos.png" alt="AutoShield point of sale terminal with cart and add item panel" loading="lazy"><figcaption>POS terminal with keyboard shortcuts</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+  <h2>Have a system that needs building or fixing?</h2>
+  <p>Web applications, databases, networks or the people who use them: reach out and let's talk about it.</p>
+  <div class="btns"><a class="btn" href="mailto:roldanborresjr@gmail.com">roldanborresjr@gmail.com</a><a class="btn" href="assets/file/BORRES, ROLDAN RESUME.pdf" target="_blank" rel="noopener">My résumé (PDF)</a></div>
+</div></section>
+
+<footer>&copy; Roldan &middot; Web App Developer</footer>
+
+<script>
+{
+  const svc=[
+    ['Web app development','Business web applications built and maintained for high performance and responsiveness.'],
+    ['Database design','MySQL schemas and queries kept fast, consistent and secure.'],
+    ['Responsive interfaces','Tailwind and Bootstrap screens that work on desktop, tablet and phone.'],
+    ['Reports and exports','Charts, printable PDFs and Excel exports whose totals always agree.'],
+    ['Agile delivery','Working with teams in short cycles to ship on time and within scope.'],
+    ['Support and training','Help for users after launch, plus training so they get the most out of the system.']
+  ];
+  const skills=[
+    ['Languages',['HTML5','CSS3','JavaScript','PHP','SQL']],
+    ['Frameworks',['Laravel','Tailwind CSS','Bootstrap']],
+    ['Tools and databases',['Git','MySQL']],
+    ['Other',['Agile methodologies','Responsive design']]
+  ];
+  const $=id=>document.getElementById(id);
+  $('svc').innerHTML=svc.map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
+  $('sk').innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(s=>`<li>${s}</li>`).join('')}</ul></div>`).join('');
+
+  // honeycomb network behind the hero: hexagons on a grid, a few lit as "nodes"
+  const r=46,w=Math.sqrt(3)*r,hx=(x,y)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/3*i-Math.PI/6;return(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
+  const lit=new Set(['3,2','5,3','8,2','10,4','2,5','7,5','12,2','4,7','11,6']);
+  let s='<defs><radialGradient id="fade" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#121314" stop-opacity=".9"/><stop offset="1" stop-color="#121314" stop-opacity="0"/></radialGradient></defs>';
+  for(let row=0;row<11;row++)for(let col=0;col<15;col++){
+    const x=col*w+(row%2?w/2:0),y=row*r*1.5,on=lit.has(col+','+row);
+    s+=`<polygon points="${hx(x,y)}" fill="${on?'#d08a5c':'none'}" fill-opacity="${on?.16:0}" stroke="${on?'#d08a5c':'#2a2d30'}" stroke-width="1.2"${on?' class="pulse" style="animation-delay:'+((col*row)%5)*.6+'s"':''}/>`;
+  }
+  s+='<rect width="1200" height="760" fill="url(#fade)"/>';
+  $('hive').innerHTML=s;
+}
+</script>
 </body>
 </html>
-
-<script src="assets/js/jquery-3.6.0.min.js"></script>
-<script src="assets/js/bootstrap.bundle.min.js"></script>
-<script src="assets/js/script.js"></script>
